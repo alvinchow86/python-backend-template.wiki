@@ -24,7 +24,7 @@ By default, this template requires close integration with companion libraries. C
 **alvin-grpc-py** (https://github.com/alvinchow86/alvin-grpc-py) (only if using gRPC):
 - Some useful gRPC utilities
 
-Copy these libraries and rename as appropriate (grep for the words `alvin` and `alvinchow` and replace with your org name or something). You can then either build and distribute these on a private PyPi server, or just link these libraries as top-level Git submodules in this project.
+Copy these libraries and rename as appropriate (grep for the words `alvin` and `alvinchow` and replace with your org name or something). Relink the git submodule links, or alternatively build and distribute them on a private PyPi server.
 
 This pattern is mostly useful if you plan to have multiple backend apps (microservices) - if you only have one, monolithic app, it might be less useful. In that case just fold the library modules into this codebase.
 
@@ -36,13 +36,13 @@ Here are some feature categories and things you might want to remove if not bein
 ### Web
 - Pipfile: `flask`, `graphene`, `graphql-server`
 - Dockerfile: uwsgi, nginx
-- api/flask
-- app/flask
+- Code: `api/flask`, `app/flask`, `lib/web`
 
 ### Auth
 - Pipfile: `passlib`, `argon2`
+- Code: `service/authentication`
 
 ### gRPC
 - Pipfile: `Cython`, `grpcio*`, `protobuf`, `alvin-grpc-lib`
 - protobuf folder
-- api/grpc
+- Code: `api/grpc`
